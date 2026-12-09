@@ -1,0 +1,5 @@
+{
+  "name": "Leafwise",
+  "description": "Crop disease information and field risk almanac for farmers, extension workers, and agriculture students in India.",
+  "requestFramePermissions": ["geolocation"]
+}

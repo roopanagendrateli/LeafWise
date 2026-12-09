@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-paper: #f6f2e9;
+    --bg-surface: #fcfaf3;
+    --bg-surface-alt: #ede6d6;
+    --ink-primary: #132a1e;
+    --ink-secondary: #354f40;
+    --ink-muted: #5a6d61;
+    --border-hairline: #d6cebd;
+    --accent-marigold: #c97a08;
+    --accent-marigold-ink: #965504;
+    --accent-marigold-hover: #ad6605;
+    --risk-red: #c23526;
+  }
+
+  .dark {
+    --bg-paper: #0a140f;
+    --bg-surface: #112018;
+    --bg-surface-alt: #172b20;
+    --ink-primary: #ece7da;
+    --ink-secondary: #c5cec4;
+    --ink-muted: #8fa194;
+    --border-hairline: #253b2e;
+    --accent-marigold: #e89b25;
+    --accent-marigold-ink: #f2aa3c;
+    --accent-marigold-hover: #f2aa3c;
+    --risk-red: #ea5444;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+}
+
+.font-mono-data {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Faint herbarium contour-line paper texture */
+.paper-contour-bg {
+  background-color: var(--bg-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23132A1E' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M-20 80 C 60 30, 140 130, 220 75 S 360 40, 440 90'/%3E%3Cpath d='M-20 135 C 70 85, 150 185, 240 130 S 370 95, 440 145'/%3E%3Cpath d='M-20 195 C 85 150, 165 240, 255 185 S 380 155, 440 205'/%3E%3Cpath d='M-20 260 C 90 215, 175 305, 265 250 S 390 220, 440 270'/%3E%3Cpath d='M-20 330 C 80 285, 165 375, 255 320 S 385 290, 440 340'/%3E%3Ccircle cx='330' cy='105' r='36'/%3E%3Ccircle cx='330' cy='105' r='62'/%3E%3Ccircle cx='95' cy='310' r='44'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.dark .paper-contour-bg {
+  background-color: var(--bg-paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cg fill='none' stroke='%23ECE7DA' stroke-opacity='0.04' stroke-width='1'%3E%3Cpath d='M-20 80 C 60 30, 140 130, 220 75 S 360 40, 440 90'/%3E%3Cpath d='M-20 135 C 70 85, 150 185, 240 130 S 370 95, 440 145'/%3E%3Cpath d='M-20 195 C 85 150, 165 240, 255 185 S 380 155, 440 205'/%3E%3Cpath d='M-20 260 C 90 215, 175 305, 265 250 S 390 220, 440 270'/%3E%3Cpath d='M-20 330 C 80 285, 165 375, 255 320 S 385 290, 440 340'/%3E%3Ccircle cx='330' cy='105' r='36'/%3E%3Ccircle cx='330' cy='105' r='62'/%3E%3Ccircle cx='95' cy='310' r='44'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@keyframes sproutSway {
+  0%, 100% {
+    transform: rotate(-4deg) scaleY(0.96);
+  }
+  50% {
+    transform: rotate(4deg) scaleY(1.04);
+  }
+}
+
+.sprout-animate {
+  transform-origin: 50% 88%;
+  animation: sproutSway 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout-animate {
+    animation: none;
+  }
+}
